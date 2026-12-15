@@ -149,7 +149,7 @@ and request in that repository's [issue tracker](https://github.com/launchdarkly
 ## [3.0.0] - 2022-12-07
 The latest version of this SDK supports LaunchDarkly's new custom contexts feature. Contexts are an evolution of a previously-existing concept, "users." Contexts let you create targeting rules for feature flags based on a variety of different information, including attributes pertaining to users, organizations, devices, and more. You can even combine contexts to create "multi-contexts." 
 
-For detailed information about this version, please refer to the list below. For information on how to upgrade from the previous version, please read the [migration guide](https://docs.launchdarkly.com/sdk/client-side/javascript/migration-2-to-3).
+For detailed information about this version, please refer to the list below. For information on how to upgrade from the previous version, please read the [migration guide](https://launchdarkly.com/docs/sdk/client-side/javascript/migration-2-to-3?utm_source=github&utm_medium=sdk_changelog&utm_campaign=devrel&utm_term=js_client_sdk&utm_content=js_client_sdk_changelog).
 
 ### Added:
 - The types `LDContext`, `LDSingleKindContext`, and `LDMultiKindContext` define the new "context" model.
@@ -234,8 +234,8 @@ _This release is broken and cannot be used._
 
 ## [2.19.2] - 2021-06-08
 ### Fixed:
-- Events for the [LaunchDarkly debugger](https://docs.launchdarkly.com/home/flags/debugger) are now properly pre-processed to omit private user attributes, as well as enforce only expected top level attributes are sent.
-- Events for the [LaunchDarkly debugger](https://docs.launchdarkly.com/home/flags/debugger) now include the index of the variation responsible for the evaluation result.
+- Events for the [LaunchDarkly debugger](https://launchdarkly.com/docs/home/releases/live-events?utm_source=github&utm_medium=sdk_changelog&utm_campaign=devrel&utm_term=js_client_sdk&utm_content=js_client_sdk_changelog) are now properly pre-processed to omit private user attributes, as well as enforce only expected top level attributes are sent.
+- Events for the [LaunchDarkly debugger](https://launchdarkly.com/docs/home/releases/live-events?utm_source=github&utm_medium=sdk_changelog&utm_campaign=devrel&utm_term=js_client_sdk&utm_content=js_client_sdk_changelog) now include the index of the variation responsible for the evaluation result.
 
 
 ## [2.19.1] - 2021-04-01
@@ -391,7 +391,7 @@ Note that the React SDK code has moved to its own repository, [`react-client-sdk
 
 ## [2.12.4] - 2019-07-10
 ### Changed:
-- The `useReport` property, which tells the SDK to use the REPORT method for HTTP requests so that user data will not appear in the URL path, was only actually using REPORT for requesting all flags at once— not for streaming updates, because streaming uses the EventSource API which normally can only use the GET method; so, to avoid exposing user data in the URL for the streaming connection, the SDK had to use a different and slower mechanism (in which all of the flags are reloaded whenever there is a change) if `useReport` was true. That is still the case by default; but, if you load the specific EventSource [polyfill implementation](https://docs.launchdarkly.com/sdk/client-side/javascript/requirements-polyfills) [`launchdarkly-eventsource`](https://github.com/launchdarkly/js-eventsource) (v1.1.0 or later), the SDK _can_ now use REPORT for streaming connections.
+- The `useReport` property, which tells the SDK to use the REPORT method for HTTP requests so that user data will not appear in the URL path, was only actually using REPORT for requesting all flags at once— not for streaming updates, because streaming uses the EventSource API which normally can only use the GET method; so, to avoid exposing user data in the URL for the streaming connection, the SDK had to use a different and slower mechanism (in which all of the flags are reloaded whenever there is a change) if `useReport` was true. That is still the case by default; but, if you load the specific EventSource [polyfill implementation](https://launchdarkly.com/docs/sdk/client-side/javascript/requirements-polyfills?utm_source=github&utm_medium=sdk_changelog&utm_campaign=devrel&utm_term=js_client_sdk&utm_content=js_client_sdk_changelog) [`launchdarkly-eventsource`](https://github.com/launchdarkly/js-eventsource) (v1.1.0 or later), the SDK _can_ now use REPORT for streaming connections.
 
 ### Fixed:
 - The `homepage` attribute in the `launchdarkly-react-client-sdk` and `launchdarkly-react-client-sdk-example` packages has been updated to the correct value.
@@ -607,7 +607,7 @@ This release was an error and has been removed.
 
 ## [2.0.0] - 2018-05-25
 ### Changed
-- To reduce the network bandwidth used for analytics events, feature request events are now sent as counters rather than individual events, and user details are now sent only at intervals rather than in each event. These behaviors can be modified through the LaunchDarkly UI and with the new configuration option `inlineUsersInEvents`. For more details, see [Data Export](https://docs.launchdarkly.com/home/data-export).
+- To reduce the network bandwidth used for analytics events, feature request events are now sent as counters rather than individual events, and user details are now sent only at intervals rather than in each event. These behaviors can be modified through the LaunchDarkly UI and with the new configuration option `inlineUsersInEvents`. For more details, see [Data Export](https://launchdarkly.com/docs/integrations/data-export?utm_source=github&utm_medium=sdk_changelog&utm_campaign=devrel&utm_term=js_client_sdk&utm_content=js_client_sdk_changelog).
 - In every function that takes an optional callback parameter, if you provide a callback, the function will not return a promise; a promise will be returned only if you omit the callback. Previously, it would always return a promise which would be resolved/rejected at the same time that the callback (if any) was called; this caused problems if you had not registered an error handler for the promise.
 - When sending analytics events, if there is a connection error or an HTTP 5xx response, the client will try to send the events again one more time after a one-second delay.
 - Analytics are now sent with an HTTP `POST` request if the browser supports CORS, or via image loading if it does not. Previously, they were always sent via image loading.
@@ -702,7 +702,7 @@ _This release was broken and should not be used._
 
 ### Added
 
-* Support for [private user attributes](https://docs.launchdarkly.com/home/users/attributes#creating-private-user-attributes).
+* Support for [private user attributes](https://launchdarkly.com/docs/home/flags/context-attributes?utm_source=github&utm_medium=sdk_changelog&utm_campaign=devrel&utm_term=js_client_sdk&utm_content=js_client_sdk_changelog#creating-private-user-attributes).
 * New `sendEvents` option to control whether the SDK should send events back to LaunchDarkly or not. Defaults to `true`.
 * It is now possible to wait for SDK readiness using `waitUntilReady` which returns a `Promise`. `identify` also returns a `Promise` (while still supporting the callback argument), which should make
   it easier to integrate into code that relies heavily on `Promise`'s for asynchronous code.
